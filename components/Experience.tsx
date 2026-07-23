@@ -3,6 +3,18 @@
 import { motion } from "framer-motion";
 import { education, experience } from "@/data/experience";
 
+function getStartYear(period: string): number {
+  const match = period.match(/\d{4}/);
+  return match ? Number(match[0]) : 0;
+}
+
+function sortByDateDesc<T extends { period: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => getStartYear(b.period) - getStartYear(a.period));
+}
+
+const sortedEducation = sortByDateDesc(education);
+const sortedExperience = sortByDateDesc(experience);
+
 const containerVariants = {
   hidden: {},
   visible: {
@@ -38,7 +50,7 @@ export default function Experience() {
             variants={containerVariants}
             className="mt-6 flex flex-col gap-6 border-l border-zinc-200 dark:border-zinc-800"
           >
-            {education.map(({ id, title, period, institution, description }) => (
+            {sortedEducation.map(({ id, title, period, institution, description }) => (
               <motion.li
                 key={id}
                 variants={itemVariants}
@@ -75,7 +87,7 @@ export default function Experience() {
             variants={containerVariants}
             className="mt-6 flex flex-col gap-8 border-l border-zinc-200 dark:border-zinc-800"
           >
-            {experience.map(
+            {sortedExperience.map(
               ({ id, title, period, organization, tasks, achievements, description }) => (
                 <motion.li
                   key={id}
